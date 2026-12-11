@@ -24,6 +24,30 @@
           "value": "该猜想询问给定参数范围内的每个数值幺半群是否都有一个链度恰为二的元素。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoints for k are inclusive. The lower endpoint and the upper bound imply a is at least five, and a finite chain accepts equal endpoints by a zero-step chain.",
+        "correspondence": {
+          "conclusion": "There exists a represented element with exact elementwise catenary degree two for each admissible tuple.",
+          "correspondence": "Nonempty supplies monoid membership, the finite function subtype supplies the complete factorization set, and the least connecting threshold is required to equal two.",
+          "definitions": "The manuscript and Lean use the same original atom tuple and full factorization fibers, with common-part residual distance and finite-chain reachability.",
+          "hypotheses": "The four positive integers satisfy coprimality and the standing strict inequalities, with k bounded inclusively below by three and above by a minus two.",
+          "reviewer": "site-review-pH0khB6A4GB4rmV5DTMN9_VM37ZP9e5QgdKDPEW02eE",
+          "scope": "The target covers the standalone opening assertion of Conjecture Eighteen dot One. The following interval assertion and Conjectures Eighteen dot Two and Eighteen dot Three have separate conclusions.",
+          "source_statement": "The frozen statement corresponds to the first assertion of Conjecture Eighteen dot One on page twenty-two of Ashwin Narayan’s first preprint version, with the standing hypotheses of Section Three."
+        },
+        "dependencies": "Narayan Sections Three and Five give the generators and factorization coordinates. Section Seventeen explains the elementwise interpretation. The saved Omidali citation supplies the distance and chain convention, and Lean uses Mathlib.",
+        "domains": "Parameters are positive integers, multiplicities and thresholds are nonnegative integers, and the witness ranges over represented nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "2639fb52ab414c94e54e260c5132d46a132edc06aa43356ae48d0388874c5875",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88d8544da13e171356c327599ef8fd09643ef77b1ebebcc3a3ece9f24b064192"
+        },
+        "nonvacuity": "For instance, a equal to five, h equal to two, d equal to one, and k equal to three satisfy all hypotheses. The selected factorization fiber must be inhabited.",
+        "preparer": "site-publication-b4360d7ad95c840c63862e07c037fefa17ae6b41",
+        "reviewer": "site-review-pH0khB6A4GB4rmV5DTMN9_VM37ZP9e5QgdKDPEW02eE",
+        "source_sha256": "d44955f5dbe1b229c1c73efb6d95145524657c7fdf0a475de72ef70b94fa9ad5",
+        "target_digest": "e3a60a6d300fbefd9c28d3ed2bd123d238607cf2c3ec7c48e97cd73abd5442f7"
+      },
       "source": {
         "authors": [
           "Ashwin Narayan"
@@ -34,7 +58,7 @@
         "revision": "b4360d7ad95c840c63862e07c037fefa17ae6b41",
         "sha256": "d44955f5dbe1b229c1c73efb6d95145524657c7fdf0a475de72ef70b94fa9ad5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e3a60a6d300fbefd9c28d3ed2bd123d238607cf2c3ec7c48e97cd73abd5442f7"
     }
   }
