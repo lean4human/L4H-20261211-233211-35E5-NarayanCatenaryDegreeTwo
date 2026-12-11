@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,h,d,k$ be positive integers satisfying\n$$\n\\gcd(a,d)=1,\\qquad 1<k<a,\\qquad h>1,\\qquad 3\\le k\\le a-2.\n$$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ a h d k : ℕ,\n    0 < d → Nat.Coprime a d → 1 < k → k < a → 1 < h →\n    3 ≤ k → k ≤ a - 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S=\\langle a,ah+d,\\ldots,ah+kd\\rangle$ be the additive numerical monoid with atoms $g_0=a$ and $g_i=ah+id$ for $1\\le i\\le k$.",
+      "id": "generators",
+      "lean_fragment": "    let generators (i : Fin (k + 1)) : ℕ :=\n      if i = 0 then a else a * h + i.val * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\in S$, the full set of factorizations of $n$ is\n$$\nZ(n)=\\left\\{z\\in\\mathbb{Z}_{\\ge 0}^{k+1}:\\sum_{i=0}^{k} z_i g_i=n\\right\\}.\n$$",
+      "id": "factorizations",
+      "lean_fragment": "    let Factorizations (n : ℕ) :=\n      {z : Fin (k + 1) → ℕ // Finset.univ.sum (fun i => z i * generators i) = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $z,w\\in Z(n)$, put $m_i=\\min\\{z_i,w_i\\}$ and define their distance by\n$$\n\\operatorname{dist}(z,w)=\n\\max\\left\\{\\sum_{i=0}^{k}(z_i-m_i),\\sum_{i=0}^{k}(w_i-m_i)\\right\\}.\n$$",
+      "id": "distance",
+      "lean_fragment": "    let distance (z w : Fin (k + 1) → ℕ) : ℕ :=\n      max\n        (Finset.univ.sum (fun i => z i - min (z i) (w i)))\n        (Finset.univ.sum (fun i => w i - min (z i) (w i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The catenary degree $c(n)$ is the least nonnegative integer $B$ such that any two members $z,w$ of $Z(n)$ can be joined by a finite sequence $z=z^{(0)},\\ldots,z^{(r)}=w$ in $Z(n)$ with $\\operatorname{dist}(z^{(j)},z^{(j+1)})\\le B$ for every $0\\le j<r$. The catenary spectrum is $C(S)=\\{c(n):n\\in S\\}$.",
+      "id": "catenary-chain",
+      "lean_fragment": "      IsLeast\n        {B : ℕ | ∀ z w : Factorizations n,\n          Relation.ReflTransGen\n            (fun (u v : Factorizations n) => distance u.val v.val ≤ B) z w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every choice of parameters in the assumptions, the catenary spectrum of the resulting numerical monoid contains two.\n$$\n2\\in C(S).\n$$",
+      "id": "degree-two",
+      "lean_fragment": "    ∃ n : ℕ, Nonempty (Factorizations n) ∧\n      IsLeast\n        {B : ℕ | ∀ z w : Factorizations n,\n          Relation.ReflTransGen\n            (fun (u v : Factorizations n) => distance u.val v.val ≤ B) z w}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4360d7ad95c840c63862e07c037fefa17ae6b41",
+  "reading": {
+    "en": {
+      "contribution": "For every allowed choice of generators, prove that there is a represented element whose factorizations are all connected by steps of distance at most two and whose least connecting threshold is two.",
+      "credit": "Ashwin Narayan posed the first assertion of Conjecture Eighteen dot One in the first version of his preprint. Mahdi Omidali is cited for the definitions of factorization distance, chains, and catenary degree.",
+      "motivation": "The catenary spectrum tracks the least thresholds needed to connect factorizations of individual elements. The conjecture asks whether the threshold two occurs throughout the specified family of numerical monoids.",
+      "statement": "Prove that for every choice of parameters in the assumptions, the catenary spectrum of the resulting numerical monoid contains two.\n$$\n2\\in C(S).\n$$",
+      "title": "Narayan’s Conjecture on Catenary Degree Two in Generalized Arithmetic Numerical Monoids"
+    },
+    "zh": {
+      "contribution": "对每一组允许的生成元参数，证明存在一个可表示元素，其所有分解都能以距离至多为二的步骤连接，且二是实现全体分解连通的最小阈值。",
+      "credit": "阿什温·纳拉扬在预印本第一版的猜想十八点一中提出这项断言。分解间距离、链和链度的定义引自马赫迪·奥米达利。",
+      "motivation": "链度谱记录逐个元素的分解达到连通所需的最小阈值。这个猜想询问指定参数范围内的每个数值幺半群是否都出现链度二。",
+      "statement": "证明对满足假设的每一组参数，所得数值幺半群的链度谱都包含二。\n$$\n2\\in C(S).\n$$",
+      "title": "纳拉扬关于广义等差数值幺半群中链度二的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233211-35E5-NarayanCatenaryDegreeTwo",
+  "review_scope": {
+    "boundary_cases": "The endpoints for k are inclusive. The lower endpoint and the upper bound imply a is at least five, and a finite chain accepts equal endpoints by a zero-step chain.",
+    "correspondence": {
+      "conclusion": "There exists a represented element with exact elementwise catenary degree two for each admissible tuple.",
+      "correspondence": "Nonempty supplies monoid membership, the finite function subtype supplies the complete factorization set, and the least connecting threshold is required to equal two.",
+      "definitions": "The manuscript and Lean use the same original atom tuple and full factorization fibers, with common-part residual distance and finite-chain reachability.",
+      "hypotheses": "The four positive integers satisfy coprimality and the standing strict inequalities, with k bounded inclusively below by three and above by a minus two.",
+      "reviewer": "site-review-pH0khB6A4GB4rmV5DTMN9_VM37ZP9e5QgdKDPEW02eE",
+      "scope": "The target covers the standalone opening assertion of Conjecture Eighteen dot One. The following interval assertion and Conjectures Eighteen dot Two and Eighteen dot Three have separate conclusions.",
+      "source_statement": "The frozen statement corresponds to the first assertion of Conjecture Eighteen dot One on page twenty-two of Ashwin Narayan’s first preprint version, with the standing hypotheses of Section Three."
+    },
+    "dependencies": "Narayan Sections Three and Five give the generators and factorization coordinates. Section Seventeen explains the elementwise interpretation. The saved Omidali citation supplies the distance and chain convention, and Lean uses Mathlib.",
+    "domains": "Parameters are positive integers, multiplicities and thresholds are nonnegative integers, and the witness ranges over represented nonnegative integers.",
+    "nonvacuity": "For instance, a equal to five, h equal to two, d equal to one, and k equal to three satisfy all hypotheses. The selected factorization fiber must be inhabited.",
+    "preparer": "site-publication-b4360d7ad95c840c63862e07c037fefa17ae6b41",
+    "reviewer": "site-review-pH0khB6A4GB4rmV5DTMN9_VM37ZP9e5QgdKDPEW02eE",
+    "source_sha256": "d44955f5dbe1b229c1c73efb6d95145524657c7fdf0a475de72ef70b94fa9ad5",
+    "target_digest": "e3a60a6d300fbefd9c28d3ed2bd123d238607cf2c3ec7c48e97cd73abd5442f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ashwin Narayan"
+    ],
+    "locator": "First assertion of Conjecture Eighteen dot One on page twenty-two. Section Three on pages two and three supplies the parameter and factorization conventions.",
+    "path": "README.md",
+    "prior_credit": "Ashwin Narayan posed the conjecture in the first version of the preprint. Mahdi Omidali is cited for the catenary degree terminology.",
+    "revision": "b4360d7ad95c840c63862e07c037fefa17ae6b41",
+    "sha256": "d44955f5dbe1b229c1c73efb6d95145524657c7fdf0a475de72ef70b94fa9ad5"
+  },
+  "source_digest": "d44955f5dbe1b229c1c73efb6d95145524657c7fdf0a475de72ef70b94fa9ad5",
+  "sources": {
+    "README.md": {
+      "sha256": "d44955f5dbe1b229c1c73efb6d95145524657c7fdf0a475de72ef70b94fa9ad5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a h d k : ℕ,\n    0 < d → Nat.Coprime a d → 1 < k → k < a → 1 < h →\n    3 ≤ k → k ≤ a - 2 →\n    let generators (i : Fin (k + 1)) : ℕ :=\n      if i = 0 then a else a * h + i.val * d\n    let Factorizations (n : ℕ) :=\n      {z : Fin (k + 1) → ℕ // Finset.univ.sum (fun i => z i * generators i) = n}\n    let distance (z w : Fin (k + 1) → ℕ) : ℕ :=\n      max\n        (Finset.univ.sum (fun i => z i - min (z i) (w i)))\n        (Finset.univ.sum (fun i => w i - min (z i) (w i)))\n    ∃ n : ℕ, Nonempty (Factorizations n) ∧\n      IsLeast\n        {B : ℕ | ∀ z w : Factorizations n,\n          Relation.ReflTransGen\n            (fun (u v : Factorizations n) => distance u.val v.val ≤ B) z w}\n        2\n",
+    "state": "preparing",
+    "target_digest": "e3a60a6d300fbefd9c28d3ed2bd123d238607cf2c3ec7c48e97cd73abd5442f7"
+  },
+  "target_id": "proposition"
+}
