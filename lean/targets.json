@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233211-35E5-NarayanCatenaryDegreeTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every choice of parameters in the assumptions, the catenary spectrum of the resulting numerical monoid contains two.\n$$\n2\\in C(S).\n$$",
+          "title": "Narayan’s Conjecture on Catenary Degree Two in Generalized Arithmetic Numerical Monoids",
+          "value": "It asks whether every monoid in the specified parameter range has an element of catenary degree two."
+        },
+        "zh": {
+          "statement": "证明对满足假设的每一组参数，所得数值幺半群的链度谱都包含二。\n$$\n2\\in C(S).\n$$",
+          "title": "纳拉扬关于广义等差数值幺半群中链度二的猜想",
+          "value": "该猜想询问给定参数范围内的每个数值幺半群是否都有一个链度恰为二的元素。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ashwin Narayan"
+        ],
+        "locator": "First assertion of Conjecture Eighteen dot One on page twenty-two. Section Three on pages two and three supplies the parameter and factorization conventions.",
+        "path": "README.md",
+        "prior_credit": "Ashwin Narayan posed the conjecture in the first version of the preprint. Mahdi Omidali is cited for the catenary degree terminology.",
+        "revision": "b4360d7ad95c840c63862e07c037fefa17ae6b41",
+        "sha256": "d44955f5dbe1b229c1c73efb6d95145524657c7fdf0a475de72ef70b94fa9ad5"
+      },
+      "state": "preparing",
+      "target_digest": "e3a60a6d300fbefd9c28d3ed2bd123d238607cf2c3ec7c48e97cd73abd5442f7"
+    }
+  }
 }
