@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval includes k equal to three and k equal to a minus two. The bounds force a to be at least five, so natural subtraction has the intended value.",
+      "clause": "parameters",
+      "conclusion": "The last two bounds restrict the family in which the element of catenary degree two must exist.",
+      "definitions": "Natural-number parameters and the displayed inequalities express the positive-integer parameter domain of the generalized arithmetic progression.",
+      "dependencies": "The parameter conditions use natural numbers, their ordinary order, and Mathlib natural-number coprimality.",
+      "hypotheses": "Positive common difference, coprimality, the strict bounds on k and h, and both extra bounds from the first assertion are all present.",
+      "nonvacuity": "The choice of a equal to five, h equal to two, d equal to one, and k equal to three satisfies every premise.",
+      "quantifiers": "All four parameters are universally quantified before the implications. Each admissible tuple receives its own existential witness.",
+      "scope_and_credit": "Narayan gives the standing family in Section Three and the extra lower and upper bounds on k in the first assertion of Conjecture Eighteen dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one gives a times h plus d and index k gives a times h plus k times d. Index zero represents a independently of those endpoints.",
+      "clause": "generators",
+      "conclusion": "Finite sums of the displayed generators give the same additive numerical monoid whose represented elements occur in the conclusion.",
+      "definitions": "The zero coordinate is a and each positive index has the value a times h plus the index times d. These are precisely the displayed atoms.",
+      "dependencies": "Lean uses a finite index type of length one more than k. Distinct atoms and numericality for this tuple are also checked in the fixed sibling source.",
+      "hypotheses": "Positive d distinguishes the positive-index generators, h greater than one separates them from a, and coprimality with k below a supports the atom tuple.",
+      "nonvacuity": "The zero coordinate alone represents a, and each other coordinate individually represents the corresponding positive-index atom.",
+      "quantifiers": "For every admissible tuple, the Lean generator function assigns a value to every index from zero through k inclusive.",
+      "scope_and_credit": "Narayan Section Three fixes the original progression. The enlarged tuple in Conjecture Eighteen dot Three retains an additional coordinate for a times h.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All-zero multiplicities represent zero. Repeated copies of a generator are represented by a multiplicity greater than one in its coordinate.",
+      "clause": "factorizations",
+      "conclusion": "The nonempty subtype witnesses membership of n in the generated monoid and supplies exactly the vertices quantified in the chain condition.",
+      "definitions": "The defining equality is the weighted sum of atom multiplicities. It uses all coordinates, as in the factorization set in Section Three.",
+      "dependencies": "The factorization equality uses a finite sum over the same finite index type as the original generators.",
+      "hypotheses": "The positive atoms and the given value of n supply the original generator weights. The equality is the sole restriction on a multiplicity tuple.",
+      "nonvacuity": "A represented n has a factorization by definition. The conclusion explicitly requires an inhabited subtype for the chosen n.",
+      "quantifiers": "For each represented n the subtype ranges over every nonnegative multiplicity function on the atom index set.",
+      "scope_and_credit": "Narayan Section Three defines the full set of factorizations and Section Five describes the multiplicity of each displayed generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical factorizations leave both residual lengths zero. A common zero entry contributes zero to the removed portion.",
+      "clause": "distance",
+      "conclusion": "The distance supplies the edge bound used to determine the least threshold that connects every pair.",
+      "definitions": "Both residual lengths subtract the same coordinatewise minimum before summing. Their maximum is the usual factorization distance.",
+      "dependencies": "The definition uses minimum, subtraction, finite sums and maximum, and matches the literal distance definition in the fixed sibling source.",
+      "hypotheses": "Nonnegative integer multiplicities ensure the common part lies below each entry, so Lean natural subtraction gives each ordinary residual.",
+      "nonvacuity": "The formula yields a natural value for every pair of finite tuples, including any pair in a singleton fiber.",
+      "quantifiers": "The distance accepts two coordinate tuples. The chain relation applies it to the underlying tuples of two factorizations of the same n.",
+      "scope_and_credit": "Narayan uses the common part in Section Seventeen. The saved secondary citation credits the distance convention to Omidali, Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closure allows a chain of length zero for equal endpoints. At thresholds zero or one, a disconnected pair would prevent the connectivity condition.",
+      "clause": "catenary-chain",
+      "conclusion": "IsLeast includes connectivity at two and requires every connecting threshold to be at least two. This expresses equality with the elementwise catenary degree.",
+      "definitions": "Reflexive transitive closure of the bounded-step relation is finite-chain reachability. Each endpoint and intermediate vertex belongs to the same subtype.",
+      "dependencies": "Mathlib supplies reflexive transitive closure and IsLeast. Exact degree requires their combination on the same distance and fiber.",
+      "hypotheses": "Every step satisfies distance at most the chosen threshold, including steps whose distance equals the threshold.",
+      "nonvacuity": "The representability condition requires an inhabited fiber. Such a finite fiber admits a threshold dominating all pairwise distances.",
+      "quantifiers": "Each candidate threshold is natural, and its connectivity property is universally quantified over both endpoints in the full fiber.",
+      "scope_and_credit": "Narayan Section Seventeen uses the degree of a single element. The frozen reading follows the chain convention credited to Omidali.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the k interval remain in scope. A singleton fiber has least threshold zero, so exact degree two requires more than one factorization.",
+      "clause": "degree-two",
+      "conclusion": "The affirmative conclusion asserts that two occurs in the spectrum by exhibiting a represented n whose exact catenary degree equals two.",
+      "definitions": "The spectrum consists of the degrees of represented elements. Unfolded spectrum membership is nonempty factorization subtype together with the least threshold.",
+      "dependencies": "The target invokes only Mathlib, with the generator tuple, factorization subtype, distance and connectivity condition written directly into the proposition.",
+      "hypotheses": "The witness belongs to the monoid with the original atoms and both extra k bounds from the first assertion apply to every parameter tuple.",
+      "nonvacuity": "The same n must satisfy representation and the least-threshold condition. Its factorization subtype is therefore inhabited when tested for connectivity.",
+      "quantifiers": "For every tuple satisfying the hypotheses, a represented n may be chosen after all parameter choices. The degree requirement then concerns that n.",
+      "scope_and_credit": "The first assertion is attributed to Ashwin Narayan. The following interval assertion and the two later numbered conjectures have their own conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88d8544da13e171356c327599ef8fd09643ef77b1ebebcc3a3ece9f24b064192",
+  "repository": "lean4human/L4H-20261211-233211-35E5-NarayanCatenaryDegreeTwo",
+  "reviewer_operation": "site-review-pH0khB6A4GB4rmV5DTMN9_VM37ZP9e5QgdKDPEW02eE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first assertion on page twenty-two has its own parameter restrictions and spectrum membership conclusion. Sections Three and Five supply the standing family and the full factorization coordinates. Section Seventeen uses the uppercase spectrum argument for degrees of individual elements, which fixes the interpretation of the lowercase printed argument in the first assertion. The second assertion begins with Furthermore and concerns the degrees in an interval. The six anchors cover all conditions and the exact degree in the standalone first assertion.",
+  "source_digest": "d44955f5dbe1b229c1c73efb6d95145524657c7fdf0a475de72ef70b94fa9ad5",
+  "target_id": "proposition"
+}
